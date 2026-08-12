@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="부산 해수욕장 주변 주차장의 위치, 요금, 실제 운전·도보 경로를 비교하는 주차 안내 페이지">
+  <title>SEA차 | 부산 해수욕장 주차</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="#top"><span style="color:#62c9f2">SEA</span><span style="color:#e65d45">차</span></a><button class="header-location" type="button" onclick="locateMe()">◎ 내 위치</button></header>
+  <main id="top">
+    <section class="hero"><div><p class="eyebrow">BUSAN BEACH PARKING</p><h1>주차부터 바다까지,<br>한 번에 확인하세요</h1><p>운전 경로·예상요금·해변까지 실제 도보 경로를 비교해 보세요.</p></div><div class="hero-stats"><span><b>7</b> 해수욕장</span><span><b>17</b> 주차장</span><span><b>실제</b> 경로 계산</span></div></section>
+    <section class="workspace">
+      <div class="map-panel">
+        <div class="panel-heading"><div><p class="eyebrow dark">BUSAN MAP</p><h2>주차장 지도</h2></div><div class="map-legend"><span><i class="dot red"></i>주차장</span><span><i class="line blue"></i>도보</span><span><i class="line navy"></i>운전</span></div></div>
+        <div id="map" aria-label="부산 해수욕장 주차장 지도"></div>
+        <div id="routeStatus" class="route-status">빨간 핀을 누르면 주차장 상세정보가 표시됩니다.</div>
+      </div>
+      <aside class="planner">
+        <p class="eyebrow dark">TRIP PLANNER</p><h2>나에게 맞는 주차장</h2>
+        <label>머무를 시간 <span id="durationLabel">4시간</span><input id="duration" type="range" min="1" max="12" value="4" step="1"></label>
+        <label>주차장 검색<input id="search" type="search" placeholder="주차장 또는 해수욕장 이름"></label>
+        <div class="planner-grid"><label>정렬<select id="sort"><option value="beach">해수욕장별</option><option value="price">예상요금 낮은 순</option><option value="name">이름순</option></select></label><label>요금<select id="feeFilter"><option value="all">전체</option><option value="free">무료만</option><option value="known">요금 확인됨</option></select></label></div>
+        <button class="primary-btn" type="button" onclick="locateMe()">내 위치에서 운전 경로 준비</button>
+        <p class="helper">위치 권한을 허용하면 각 주차장까지 실제 운전 경로를 계산할 수 있습니다.</p>
+      </aside>
+    </section>
+    <section id="parkedBanner" class="parked-banner hidden"></section>
+    <nav id="beachFilters" class="beach-filters" aria-label="해수욕장 필터"></nav>
+    <section class="results-heading"><div><p class="eyebrow dark">PARKING LIST</p><h2>주차장 비교</h2></div><div><span id="resultCount"></span><button id="compareButton" class="compare-btn" type="button" onclick="showComparison()">선택 비교 (0)</button></div></section>
+    <section id="comparison" class="comparison hidden"></section>
+    <section id="parkingList" class="parking-list"></section>
+    <section class="data-notice"><h2>정보를 이렇게 읽어주세요</h2><div class="notice-grid"><div><b>실시간 빈자리</b><p>공식 API가 연결되지 않은 주차장은 “미제공”으로 표시합니다. 숫자를 임의로 만들지 않습니다.</p></div><div><b>예상요금</b><p>현재 페이지에 확인된 요금 기준 계산값이며 성수기·요일·차종에 따라 달라질 수 있습니다.</p></div><div><b>실제 경로</b><p>OpenStreetMap 보행·도로 데이터를 이용합니다. 현장 통제와 공사 상황은 다를 수 있습니다.</p></div></div></section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
